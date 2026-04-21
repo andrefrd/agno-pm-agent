@@ -1,0 +1,26 @@
+- [ ] Python 3.12+ instalado
+- [ ] Node.js 20+ instalado
+- [ ] Git instalado
+- [ ] Conta Railway criada
+- [ ] Railway CLI instalada (npm i -g @railway/cli)
+- [ ] railway login executado
+- [ ] Conta OpenAI com créditos
+- [ ] OpenAI API key gerada e guardada
+- [ ] Conta Supabase criada
+- [ ] Projeto Supabase criado (região escolhida)
+- [ ] SUPABASE_URL anotada
+- [ ] SUPABASE_SERVICE_KEY anotada
+- [ ] AGENTOS_DB_URL (connection string) anotada
+- [ ] migrations.sql executado no SQL Editor
+- [ ] Bucket 'artifacts' criado (privado)
+- [ ] Linear workspace com acesso admin
+- [ ] Linear API key gerada
+- [ ] Projeto Linear com issues reais para demo
+- [ ] Conta Meta Business criada
+- [ ] App Meta for Developers criado
+- [ ] Produto WhatsApp adicionado ao app
+- [ ] Número de teste WhatsApp configurado
+- [ ] Phone Number ID anotado
+- [ ] Access Token anotado (atenção: temporário dura 24h)
+- [ ] Verify Token inventado e anotado
+- [ ] .env preenchido com 13 variáveis

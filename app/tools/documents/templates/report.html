@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>
+  @page { size: A4; margin: 2cm; @bottom-right { content: counter(page); } }
+  body { font-family: 'Helvetica', sans-serif; font-size: 11pt; color: #222; }
+  h1 { font-size: 22pt; border-bottom: 2px solid #333; padding-bottom: 6pt; }
+  h2 { font-size: 14pt; margin-top: 18pt; color: #444; }
+  .meta { color: #777; font-size: 9pt; margin-bottom: 18pt; }
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8pt; }
+  .metric { padding: 8pt 12pt; background: #f5f5f5; border-left: 3px solid #0366d6; }
+  .metric .n { font-size: 20pt; font-weight: bold; }
+  .metric .l { font-size: 9pt; color: #666; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8pt; font-size: 9pt; }
+  th, td { text-align: left; padding: 4pt 6pt; border-bottom: 1px solid #ddd; }
+  th { background: #f0f0f0; }
+</style></head>
+<body>
+  <h1>{{ project_name }}</h1>
+  <div class="meta">
+    {% if cycle_name %}Ciclo: {{ cycle_name }} · {% endif %}
+    Gerado em {{ generated_at }}
+  </div>
+
+  <h2>Resumo executivo</h2>
+  <p>{{ narrative }}</p>
+
+  <h2>Métricas</h2>
+  <div class="metrics">
+    <div class="metric"><div class="n">{{ metrics.total }}</div><div class="l">Issues totais</div></div>
+    <div class="metric"><div class="n">{{ metrics.overdue }}</div><div class="l">Em atraso</div></div>
+    <div class="metric"><div class="n">{{ metrics.blocked }}</div><div class="l">Bloqueadas</div></div>
+    <div class="metric"><div class="n">{{ metrics.high_priority }}</div><div class="l">Prioridade alta</div></div>
+  </div>
+
+  <h2>Carga por responsável</h2>
+  <table><tr><th>Responsável</th><th>Issues</th></tr>
+    {% for name, count in metrics.top_workload %}
+    <tr><td>{{ name }}</td><td>{{ count }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Issues em destaque</h2>
+  <table><tr><th>ID</th><th>Título</th><th>Status</th><th>Responsável</th></tr>
+    {% for i in issues[:20] %}
+    <tr>
+      <td>{{ i.identifier }}</td>
+      <td>{{ i.title }}</td>
+      <td>{{ i.state.name if i.state else '—' }}</td>
+      <td>{{ i.assignee.name if i.assignee else '—' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body></html>
